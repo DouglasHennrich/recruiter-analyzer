@@ -2,3 +2,4 @@ pdfplumber>=0.10.0
 pandas>=2.0.0
 openpyxl>=3.1.0
 pymupdf>=1.23.0
+python-docx>=1.1.0  # suporte a curriculos em formato .docx

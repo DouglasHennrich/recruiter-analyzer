@@ -39,7 +39,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 
 from pdf_parser import processar_pasta, processar_pdf
-from scorer import Requisitos, avaliar_candidatos
+from scorer import Pesos, Requisitos, avaliar_candidatos
 from exporter import exportar_xlsx, imprimir_ranking
 
 
@@ -115,6 +115,8 @@ def _carregar_requisitos(args: argparse.Namespace) -> Requisitos:
         with open(caminho_json, encoding="utf-8") as f:
             dados = json.load(f)
 
+        pesos = Pesos.do_dict(dados.get("pesos", {})) if "pesos" in dados else Pesos()
+
         return Requisitos(
             cargo=dados.get("cargo", ""),
             senioridade=dados.get("senioridade", ""),
@@ -122,6 +124,7 @@ def _carregar_requisitos(args: argparse.Namespace) -> Requisitos:
             must_haves_tecnicos=dados.get("must_haves_tecnicos", []),
             must_haves_dominio=dados.get("must_haves_dominio", []),
             nice_to_have=dados.get("nice_to_have", []),
+            pesos=pesos,
         )
 
     return Requisitos(
