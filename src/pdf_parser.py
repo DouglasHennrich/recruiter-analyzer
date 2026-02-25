@@ -45,6 +45,13 @@ except ImportError:
 _RE_GITHUB = re.compile(r'github\.com/[\w\-]+', re.IGNORECASE)
 _RE_LINKEDIN = re.compile(r'linkedin\.com/in/[\w\-]+', re.IGNORECASE)
 
+# Slug válido: apenas letras, números e hifens
+_RE_SLUG_VALIDO = re.compile(r'^[\w\-]+$')
+
+# Padrão alternativo: token imediatamente antes de "(LinkedIn)" em qualquer linha
+# Cobre o layout: 'claudiomoraesjunior (LinkedIn) ...'
+_RE_SLUG_ANTES_MARCADOR = re.compile(r'([\w][\w\-]*)\s+\(LinkedIn\)', re.IGNORECASE)
+
 # Mapa de seções do currículo para segmentação contextual
 _SECTION_HEADERS: dict[str, list[str]] = {
     "experiencia": [
@@ -215,15 +222,102 @@ def _segmentar_secoes(texto: str) -> dict[str, str]:
     return secoes
 
 
+def _reconstruir_slug_linkedin(texto: str) -> str:
+    """
+    Reconstrói a URL do LinkedIn mesmo quando fragmentada por quebras de linha,
+    problema frequente em PDFs exportados do LinkedIn com layout de 2 colunas.
+
+    Exemplo de fragmentação real:
+        'www.linkedin.com/in/marcelo- MSc Eng'   <- col1 + col2 intercalados
+        'franceschi-bianchi-msc-eng-'
+        'aa183612 (LinkedIn) ...'
+
+    Estratégia:
+        A partir de 'linkedin.com/in/', percorre as linhas e coleta o primeiro
+        token de cada linha que seja um slug válido. Continua para a próxima
+        linha somente se o slug acumulado já tem caracteres E termina em '-'
+        (indica truncamento explícito do LinkedIn). Tokens em linhas subsequentes
+        só são aceitos se forem inteiramente minúsculos/numéricos (exclui palavras
+        comuns do texto como 'Data', 'Machine', 'Gerente' etc.).
+    """
+    idx = texto.lower().find('linkedin.com/in/')
+    if idx == -1:
+        return ""
+
+    # Tudo a partir do slug (após 'linkedin.com/in/')
+    resto = texto[idx + len('linkedin.com/in/'):]
+    linhas = resto.split('\n')
+
+    slug_acumulado = ""
+    for linha_idx, linha in enumerate(linhas):
+        linha = linha.strip()
+        if not linha:
+            continue
+
+        # Primeiro token da linha (antes do primeiro espaço)
+        primeiro_token = linha.split()[0] if linha.split() else ""
+        if not primeiro_token or not _RE_SLUG_VALIDO.match(primeiro_token):
+            if slug_acumulado:
+                break
+            continue
+
+        # Tokens de linhas SUBSEQUENTES (linha_idx > 0) só são aceitos se:
+        # 1. O slug já acumulado termina com '-' (foi explicitamente truncado)
+        # 2. O token é todo minúsculo/numérico (não é palavra do corpo do texto)
+        if linha_idx > 0:
+            if not slug_acumulado.endswith('-'):
+                break
+            if not primeiro_token.islower() and not primeiro_token.isdigit():
+                # Token começa ou contém maiúscula — é texto do currículo, não slug
+                break
+
+        # Slugs do LinkedIn são sempre minúsculos. Se o token inicia com maiúscula
+        # (ex: 'Data', 'Machine', 'PhD') é texto do currículo, não parte do slug.
+        if primeiro_token[0].isupper():
+            if slug_acumulado:
+                break
+            continue
+
+        slug_acumulado += primeiro_token
+
+        # Slug completo (não termina com '-'): não precisa de mais linhas
+        if not slug_acumulado.endswith('-'):
+            break
+
+    # Remove hífen residual no final
+    slug = slug_acumulado.rstrip('-')
+    if not slug:
+        return ""
+    return f"linkedin.com/in/{slug}"
+
+
 def _detectar_perfis_online(texto: str) -> tuple[str, str]:
     """
     Detecta URLs de GitHub e LinkedIn no texto do currículo.
+
+    Para o LinkedIn, usa duas estratégias em ordem:
+    1. Reconstrução de slug a partir de 'linkedin.com/in/' — cobre PDFs onde o
+       slug vem logo depois (possivelmente fragmentado em múltiplas linhas).
+    2. Padrão '<slug> (LinkedIn)' — cobre PDFs onde o slug fica na linha
+       seguinte ao 'linkedin.com/in/' (interceptado pelo texto da coluna direita),
+       ex: 'claudiomoraesjunior (LinkedIn) ...'
+
     Retorna (url_github, url_linkedin).
     """
     github_match = _RE_GITHUB.search(texto)
-    linkedin_match = _RE_LINKEDIN.search(texto)
     github = github_match.group() if github_match else ""
-    linkedin = linkedin_match.group() if linkedin_match else ""
+
+    # Estratégia 1: reconstrução a partir de 'linkedin.com/in/'
+    linkedin = _reconstruir_slug_linkedin(texto)
+
+    # Estratégia 2: fallback — token antes de '(LinkedIn)'
+    if not linkedin:
+        marcador_match = _RE_SLUG_ANTES_MARCADOR.search(texto)
+        if marcador_match:
+            slug = marcador_match.group(1).rstrip('-')
+            if slug:
+                linkedin = f"linkedin.com/in/{slug}"
+
     return github, linkedin
 
 

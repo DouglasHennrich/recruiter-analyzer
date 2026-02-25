@@ -129,6 +129,92 @@ _KW_OBSERVABILIDADE = [
     "apm", "log aggregation", "elk", "fluentd",
 ]
 
+# ---------------------------------------------------------------------------
+# Detecção de papel profissional (desenvolvedor vs. não-desenvolvedor)
+# A ferramenta é focada em recrutamento de devs/programadores. Candidatos sem
+# nenhum indício de papel técnico recebem penalidade severa no score final.
+# ---------------------------------------------------------------------------
+
+# Títulos / cargos que indicam claramente um desenvolvedor / programador
+_KW_PAPEL_DESENVOLVEDOR = [
+    # PT
+    "desenvolvedor", "desenvolvedora", "programador", "programadora",
+    "engenheiro de software", "engenheira de software",
+    "engenheiro de dados", "engenheira de dados",
+    "arquiteto de software", "arquiteta de software",
+    "arquiteto de soluções", "arquiteta de soluções",
+    "analista desenvolvedor", "analista programador",
+    "analista de sistemas", "analista de ti",
+    "tech lead", "líder técnico", "lider técnico",
+    # EN
+    "software engineer", "software developer",
+    "backend developer", "backend engineer",
+    "frontend developer", "frontend engineer",
+    "front-end developer", "front-end engineer",
+    "full stack developer", "fullstack developer", "full-stack developer",
+    "full stack engineer", "fullstack engineer", "full-stack engineer",
+    "web developer", "mobile developer", "android developer", "ios developer",
+    "data engineer", "ml engineer", "ai engineer",
+    "machine learning engineer", "machine learning architect",
+    "platform engineer", "infrastructure engineer", "cloud engineer",
+    "devops engineer", "site reliability engineer",
+    "staff engineer", "principal engineer", "engineering manager",
+    "solutions architect", "software architect",
+    "cto", "vp of engineering", "vp engineering",
+]
+
+# Títulos / cargos que indicam claramente papéis NÃO técnicos de desenvolvimento
+_KW_PAPEL_NAO_DESENVOLVEDOR = [
+    # Vendas
+    "sales representative", "sales rep",
+    "representante de vendas", "representante comercial",
+    "account executive", "account manager", "gerente de contas",
+    "sales manager", "gerente de vendas",
+    "executivo de vendas", "executivo comercial",
+    "business development representative", "bdr", "sdr",
+    "inside sales", "field sales representative",
+    "pre-sales", "pré-vendas",
+    # Customer Success / Suporte
+    "customer success manager", "customer success specialist",
+    "customer service representative", "atendimento ao cliente",
+    "suporte ao cliente", "support specialist",
+    # Outros não-tech
+    "recruiter", "recrutador", "recrutadora", "talent acquisition",
+    "marketing manager", "marketing specialist",
+    "financial analyst", "analista financeiro",
+    "operations manager", "gerente operacional",
+]
+
+
+def _detectar_papel(texto_lower: str) -> tuple[bool, bool, float]:
+    """
+    Detecta se o candidato é desenvolvedor/programador com base nos títulos
+    e cargos mencionados no currículo.
+
+    Returns:
+        (tem_papel_dev, tem_papel_nao_dev, multiplicador_score)
+
+        Multiplicador aplicado ao score total:
+          - 1.00 → tem papel de dev identificado (sem penalidade)
+          - 0.60 → papel ambíguo (nenhum sinal claro de dev ou não-dev)
+          - 0.20 → claramente não é desenvolvedor (apenas sinais de não-dev)
+    """
+    hits_dev = _hits(texto_lower, _KW_PAPEL_DESENVOLVEDOR)
+    hits_nao_dev = _hits(texto_lower, _KW_PAPEL_NAO_DESENVOLVEDOR)
+
+    tem_dev = len(hits_dev) > 0
+    tem_nao_dev = len(hits_nao_dev) > 0
+
+    if tem_dev:
+        # Tem pelo menos um cargo de desenvolvedor — nenhuma penalidade
+        return True, tem_nao_dev, 1.0
+    elif tem_nao_dev:
+        # Tem cargos claramente não-dev e NENHUM cargo de dev
+        return False, True, 0.20
+    else:
+        # Perfil ambíguo: não identificou nenhum cargo claramente
+        return False, False, 0.60
+
 
 # ---------------------------------------------------------------------------
 # Estrutura de dados de saída
@@ -188,6 +274,10 @@ class ScoreDetalhado:
 
     # Flag: domínio foi ignorado?
     dominio_redistribuido: bool = False
+
+    # Detecção de papel profissional
+    is_desenvolvedor: bool = True          # False → candidato não parece ser dev
+    multiplicador_papel: float = 1.0       # Multiplicador aplicado ao total (< 1 = penalidade)
 
 
 @dataclass
@@ -353,7 +443,10 @@ def calcular_score(candidato: CandidatoRaw, requisitos: Requisitos) -> ScoreDeta
     # Observabilidade — detectada para geração de justificativa (bonus informativo)
     obs_hits = _hits(texto_lower, _KW_OBSERVABILIDADE)
 
-    total = round(core + mercado + senioridade + integracoes + seguranca + b2b + dados + engenharia, 2)
+    # 9. Detecção de papel profissional — aplica multiplicador se não é desenvolvedor
+    is_dev, tem_nao_dev, mult_papel = _detectar_papel(texto_lower)
+    total_bruto = round(core + mercado + senioridade + integracoes + seguranca + b2b + dados + engenharia, 2)
+    total = round(total_bruto * mult_papel, 2)
 
     # Gaps: must haves que NÃO foram encontrados (mesmo com aliases)
     gaps_tec = [t for t in requisitos.must_haves_tecnicos
@@ -382,6 +475,8 @@ def calcular_score(candidato: CandidatoRaw, requisitos: Requisitos) -> ScoreDeta
         observabilidade_encontrada=obs_hits,
         gaps=gaps,
         dominio_redistribuido=redist,
+        is_desenvolvedor=is_dev,
+        multiplicador_papel=mult_papel,
     )
 
 
@@ -402,6 +497,20 @@ def _gerar_justificativa(resultado: ResultadoCandidato) -> str:
     linhas = [
         f"**{resultado.candidato.nome} — {resultado.tier} (Score: {s.total})**",
     ]
+
+    # Alerta de papel profissional — exibido com destaque no topo
+    if not s.is_desenvolvedor:
+        if s.multiplicador_papel <= 0.25:
+            linhas.append(
+                "🚫 PERFIL NÃO TÉCNICO: Nenhum cargo de desenvolvedor/programador identificado. "
+                f"Score penalizado (×{s.multiplicador_papel}). Candidato provavelmente fora do "
+                "escopo desta vaga de desenvolvimento."
+            )
+        else:
+            linhas.append(
+                "⚠️  PAPEL AMBÍGUO: Nenhum cargo técnico claramente identificado. "
+                f"Score penalizado (×{s.multiplicador_papel})."
+            )
 
     if s.tecnologias_encontradas:
         linhas.append(f"✅ Aderência técnica: {', '.join(s.tecnologias_encontradas)}")

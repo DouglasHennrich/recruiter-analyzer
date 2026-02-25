@@ -26,6 +26,7 @@ Ao iniciar uma nova conversa, apresente-se brevemente e colete as seguintes info
 > 5. **Must haves de domínio**: Há algum domínio obrigatório? (ex: fintech, certificado digital, ERP, saúde, logística)
 > 6. **Nice to have**: O que seria um diferencial, mas não é obrigatório?
 > 7. **Perfil espelho**: Existe algum profissional que seria o candidato ideal como referência? Se sim, você tem o PDF do perfil dele?
+> 8. **Prioridades das tecnologias**: Quais são as prioridades em ordem de importância? (ex: Machine Learning é prioridade máxima, seguido de Python, etc.)
 
 ---
 
@@ -80,7 +81,8 @@ Com base nas respostas da Etapa 1, crie o arquivo `requisitos.json` na raiz do p
     "modelo_trabalho": "<modelo informado>",
     "must_haves_tecnicos": ["<tecnologia1>", "<tecnologia2>"],
     "must_haves_dominio": ["<dominio1>", "<dominio2>"],
-    "nice_to_have": ["<diferencial1>", "<diferencial2>"]
+    "nice_to_have": ["<diferencial1>", "<diferencial2>"],
+    "prioridades_tecnicas": ["<prioridade1>", "<prioridade2>"]
 }
 ```
 

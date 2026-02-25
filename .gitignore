@@ -4,3 +4,7 @@ __pycache__
 *.pdf
 *.xlsx
 requisitos.json
+.tmp
+tmp
+temp
+.temp
