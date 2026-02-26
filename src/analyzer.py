@@ -3,8 +3,15 @@ analyzer.py
 -----------
 Ponto de entrada principal para análise de candidatos via linha de comando.
 
+As fontes de candidatos são detectadas automaticamente:
+  - pdfs/           → PDFs e DOCXs processados pelo pdf_parser
+  - linkedin-docs/  → Arquivos .txt exportados do LinkedIn, processados pelo linkedin_parser
+
+Ambas as pastas podem existir ao mesmo tempo; os candidatos são mesclados antes
+do ranking. Cada pasta é opcional — basta ter ao menos uma com arquivos.
+
 Uso básico:
-    python analyzer.py --pasta ./pdfs \\
+    python analyzer.py \\
         --cargo "Engenheiro de Software" \\
         --senioridade "Sênior" \\
         --modelo "Remoto" \\
@@ -15,7 +22,7 @@ Uso básico:
         --saida ranking.xlsx
 
 Uso com arquivo de requisitos JSON:
-    python analyzer.py --pasta ./pdfs --requisitos requisitos.json
+    python analyzer.py --requisitos requisitos.json
 
 Formato do JSON de requisitos:
     {
@@ -39,6 +46,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 
 from pdf_parser import processar_pasta, processar_pdf
+from linkedin_parser import processar_pasta_linkedin, processar_arquivo_linkedin
 from scorer import Pesos, Requisitos, avaliar_candidatos
 from exporter import exportar_xlsx, imprimir_ranking
 
@@ -50,16 +58,16 @@ from exporter import exportar_xlsx, imprimir_ranking
 def _construir_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="analyzer",
-        description="Analisa candidatos a partir de PDFs e gera ranking com score.",
+        description=(
+            "Analisa candidatos e gera ranking com score.\n"
+            "Fontes suportadas (detecção automática):\n"
+            "  pdfs/          — arquivos .pdf e .docx (pdf_parser)\n"
+            "  linkedin-docs/ — arquivos .txt exportados do LinkedIn (linkedin_parser)"
+        ),
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog=__doc__,
     )
 
-    p.add_argument(
-        "--pasta", "-p",
-        default="pdfs",
-        help="Pasta contendo os PDFs dos candidatos. Padrão: ./pdfs",
-    )
     p.add_argument(
         "--saida", "-o",
         default=None,
@@ -96,7 +104,6 @@ def _construir_parser() -> argparse.ArgumentParser:
         default=None,
         help="Caminho para o PDF do perfil espelho (candidato ideal de referência).",
     )
-
     return p
 
 
@@ -148,7 +155,8 @@ def main(argv: list[str] | None = None) -> int:
     # 1. Carregar requisitos
     requisitos = _carregar_requisitos(args)
 
-    # 2. Carregar perfil espelho (se fornecido)
+    # 2. Carregar perfil espelho
+    # Prioridade: --espelho (PDF/DOCX explícito) → linkedin-docs/espelho.txt → sem espelho
     if args.espelho:
         print(f"\n[INFO] Carregando perfil espelho: {args.espelho}")
         espelho = processar_pdf(args.espelho)
@@ -157,18 +165,61 @@ def main(argv: list[str] | None = None) -> int:
         else:
             requisitos.perfil_espelho_texto = espelho.texto_completo
             print(f"[INFO] Perfil espelho carregado: {espelho.nome}")
+    else:
+        espelho_txt = Path(__file__).resolve().parent.parent / "linkedin-docs" / "espelho.txt"
+        if espelho_txt.is_file():
+            print(f"\n[INFO] Perfil espelho LinkedIn encontrado: {espelho_txt}")
+            espelho = processar_arquivo_linkedin(espelho_txt)
+            if espelho.erro:
+                print(f"[AVISO] Não foi possível ler o espelho LinkedIn: {espelho.erro}", file=sys.stderr)
+            else:
+                requisitos.perfil_espelho_texto = espelho.texto_completo
+                print(f"[INFO] Perfil espelho carregado: {espelho.nome}")
 
-    # 3. Processar PDFs dos candidatos
-    print(f"\n[INFO] Lendo PDFs em: {args.pasta}")
-    try:
-        candidatos = processar_pasta(args.pasta)
-    except (NotADirectoryError, FileNotFoundError) as exc:
-        print(f"[ERRO] {exc}", file=sys.stderr)
-        return 1
+    # Raiz do projeto: dois níveis acima de src/analyzer.py — funciona
+    # independente de onde o comando é executado (src/, raiz, etc.)
+    base = Path(__file__).resolve().parent.parent
+    candidatos: list = []
+
+    # 3. PDFs/DOCXs — pasta fixa "pdfs/"
+    pasta_pdfs = base / "pdfs"
+    if pasta_pdfs.is_dir() and (any(pasta_pdfs.glob("*.pdf")) or any(pasta_pdfs.glob("*.docx"))):
+        print(f"\n[INFO] PDFs/DOCXs encontrados em: {pasta_pdfs}")
+        try:
+            candidatos_pdf = processar_pasta(pasta_pdfs)
+            candidatos.extend(candidatos_pdf)
+            print(f"[INFO] {len(candidatos_pdf)} arquivo(s) PDF/DOCX carregado(s).")
+        except Exception as exc:  # noqa: BLE001
+            print(f"[AVISO] PDF parser: {exc}", file=sys.stderr)
+    else:
+        print(f"\n[INFO] Nenhum PDF/DOCX encontrado em '{pasta_pdfs}' — pdf_parser ignorado.")
+
+    # 4. Perfis LinkedIn (.txt) — pasta fixa "linkedin-docs/"
+    pasta_linkedin = base / "linkedin-docs"
+    if pasta_linkedin.is_dir() and any(pasta_linkedin.glob("*.txt")):
+        print(f"[INFO] Perfis LinkedIn encontrados em: {pasta_linkedin}")
+        try:
+            candidatos_linkedin = processar_pasta_linkedin(pasta_linkedin)
+            # exclui espelho.txt — não é um candidato, é perfil de referência
+            candidatos_linkedin = [c for c in candidatos_linkedin if c.arquivo != "espelho.txt"]
+            candidatos.extend(candidatos_linkedin)
+            print(f"[INFO] {len(candidatos_linkedin)} perfil(is) LinkedIn carregado(s).")
+        except Exception as exc:  # noqa: BLE001
+            print(f"[AVISO] LinkedIn parser: {exc}", file=sys.stderr)
+    else:
+        print(f"[INFO] Nenhum .txt encontrado em '{pasta_linkedin}' — linkedin_parser ignorado.")
 
     total = len(candidatos)
     erros = sum(1 for c in candidatos if c.erro)
-    print(f"[INFO] {total} arquivo(s) processado(s) — {erros} erro(s) de leitura.\n")
+    print(f"\n[INFO] {total} candidato(s) carregado(s) — {erros} erro(s) de leitura.\n")
+
+    if total == 0:
+        print(
+            "[ERRO] Nenhum candidato encontrado.\n"
+            "       Adicione PDFs/DOCXs em 'pdfs/' ou perfis LinkedIn (.txt) em 'linkedin-docs/'",
+            file=sys.stderr,
+        )
+        return 1
 
     # 4. Avaliar e rankear
     resultados = avaliar_candidatos(candidatos, requisitos)

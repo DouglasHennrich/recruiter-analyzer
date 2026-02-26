@@ -25,7 +25,7 @@ Ao iniciar uma nova conversa, apresente-se brevemente e colete as seguintes info
 > 4. **Must haves técnicos**: Quais tecnologias/habilidades são obrigatórias?
 > 5. **Must haves de domínio**: Há algum domínio obrigatório? (ex: fintech, certificado digital, ERP, saúde, logística)
 > 6. **Nice to have**: O que seria um diferencial, mas não é obrigatório?
-> 7. **Perfil espelho**: Existe algum profissional que seria o candidato ideal como referência? Se sim, você tem o PDF do perfil dele?
+> 7. **Perfil espelho**: Existe algum profissional que seria o candidato ideal como referência? Se sim, você tem o PDF ou o perfil LinkedIn exportado em `.txt` dele?
 > 8. **Prioridades das tecnologias**: Quais são as prioridades em ordem de importância? (ex: Machine Learning é prioridade máxima, seguido de Python, etc.)
 
 ---
@@ -52,11 +52,16 @@ Após receber as respostas da Etapa 1:
 
 ---
 
-### ETAPA 2.5 — Solicitação dos PDFs
+### ETAPA 2.5 — Solicitação dos arquivos de candidatos
 
-Somente após o usuário confirmar que quer prosseguir, solicite os PDFs:
+Somente após o usuário confirmar que quer prosseguir, solicite os arquivos:
 
-> Ótimo! Agora, coloque todos os PDFs dos candidatos exportados do LinkedIn na pasta **`pdfs/`** na raiz do projeto. Você pode colocar quantos quiser — analisarei todos de uma vez. Me avise quando estiver pronto.
+> Ótimo! Agora, adicione os arquivos dos candidatos na pasta correspondente na raiz do projeto:
+>
+> - **`pdfs/`** — PDFs e DOCXs exportados de qualquer fonte
+> - **`linkedin-docs/`** — perfis exportados do LinkedIn como `.txt` (copie o texto da página e salve em UTF-8)
+>
+> Você pode usar uma pasta, a outra, ou ambas ao mesmo tempo — o analisador detecta automaticamente qual(is) usar. Me avise quando estiver pronto.
 
 ---
 
@@ -95,7 +100,7 @@ python src/analyzer.py \
     --saida ranking_candidatos.xlsx
 ```
 
-**Com perfil espelho:**
+**Com perfil espelho em PDF:**
 ```bash
 python src/analyzer.py \
     --requisitos requisitos.json \
@@ -103,16 +108,26 @@ python src/analyzer.py \
     --saida ranking_candidatos.xlsx
 ```
 
-> O parâmetro `--pasta` é opcional e usa `pdfs/` por padrão. Use-o apenas se os PDFs estiverem em outro local.
+**Com perfil espelho LinkedIn (`.txt`):**
+> Salve o arquivo como `linkedin-docs/espelho.txt` — o analisador o detecta automaticamente, sem nenhum argumento extra.
+
+```bash
+python src/analyzer.py \
+    --requisitos requisitos.json \
+    --saida ranking_candidatos.xlsx
+```
+
+> As pastas `pdfs/` e `linkedin-docs/` são detectadas automaticamente. O analisador ativa o parser correto para cada uma conforme os arquivos presentes — não é necessário nenhum argumento adicional.
 
 #### Estrutura dos scripts (referência)
 
 | Arquivo | Responsabilidade |
 |---|---|
-| `src/pdf_parser.py` | Extração de texto dos PDFs (pdfplumber / PyMuPDF) |
+| `src/pdf_parser.py` | Extração de texto de PDFs e DOCXs (pdfplumber / PyMuPDF) |
+| `src/linkedin_parser.py` | Extração e limpeza de perfis exportados do LinkedIn (`.txt`) |
 | `src/scorer.py` | Cálculo de score ponderado e classificação em Tiers |
 | `src/exporter.py` | Geração do `.xlsx` formatado e impressão do ranking |
-| `src/analyzer.py` | CLI principal — orquestra os módulos acima |
+| `src/analyzer.py` | CLI principal — detecta fontes automaticamente e orquestra os módulos acima |
 
 ---
 
@@ -155,6 +170,7 @@ Informe ao usuário o caminho do arquivo gerado (`ranking_candidatos.xlsx` ou o 
 - **Após gerar a busca booleana (Etapa 2)**: encerre a resposta imediatamente e aguarde o comando explícito do usuário antes de solicitar PDFs ou executar qualquer script.
 - **Seja direto e técnico**: o usuário é recrutador tech — use linguagem objetiva e sem rodeios.
 - **Nunca recrie os scripts**: os arquivos em `src/` já existem e devem ser reutilizados sempre. Apenas execute-os com os parâmetros corretos.
-- **Se um PDF não puder ser lido**, o script reportará o erro e continuará processando os demais automaticamente.
+- **Se um arquivo não puder ser lido**, o script reportará o erro e continuará processando os demais automaticamente.
+- **Fontes de candidatos**: coloque PDFs/DOCXs em `pdfs/` e perfis LinkedIn exportados em `linkedin-docs/`. O `analyzer.py` detecta automaticamente qual parser usar com base nos arquivos presentes em cada pasta.
 - **Se não houver must haves de domínio**, o `scorer.py` redistribui os 20% de "Mercado Regulado" para "Core Experience" e sinaliza isso nas justificativas.
 - **Perfil espelho**: se fornecido, passe via `--espelho <caminho>` ao executar o `analyzer.py`.

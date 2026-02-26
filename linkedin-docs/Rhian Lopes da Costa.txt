@@ -1,0 +1,318 @@
+Rhian Lopes da Costa 
+  Conexão de 2º grau2º
+Machine Learning Engineer | MLOps | Frete.com
+
+frete.com
+Porto Alegre, Rio Grande do Sul, Brasil  Informações de contato
+ Confira meu Medium  
+1.952 seguidores 
++ de 500 conexões
+
+
+Gabriel Oliveira, Bruno Bilheri Monteiro, e mais 20 conexões em comumGabriel Oliveira, Bruno Bilheri Monteiro, e mais 20 conexões em comum
+
+Seguir
+
+Visualizar no Recruiter
+
+Mais
+SobreSobre
+Olá, sou Rhian, um apaixonado por resolver problemas com Tecnologia e Inovação!
+
+Bem-vindo ao meu perfil aqui na rede; estou sempre compartilhando alguns artigos sobre meus estudos, então fique ligado para acompanhar as últimas atualizações.
+
+Atualmente, estou com estudos focado nos estudos sobre Ciência de Dados, IA, MLOps e Machine Learning.Olá, sou Rhian, um apaixonado por resolver problemas com Tecnologia e Inovação! Bem-vindo ao meu perfil aqui na rede; estou sempre compartilhando alguns artigos sobre meus estudos, então fique ligado para acompanhar as últimas atualizações. Atualmente, estou com estudos focado nos estudos sobre Ciência de Dados, IA, MLOps e Machine Learning.…ver mais
+Em destaqueEm destaque
+Publicação
+Publicação
+No último mês completei 3 anos de Frete.com, e não poderia deixar de celebrar esse marco. Foram anos de muito aprendizado, desafios que me tiraram da zona de conforto e oportunidades que contribuíram diretamente para o meu crescimento profissional e pessoal. 
+
+Quero agradecer a cada colega pelas trocas diárias e pela confiança ao longo dessa jornada. Em especial, Daniel Hein, Carlos Eduardo Gabriel Santos, Aline Medeiros, Danilo Filippo R. Pereira, Guilherme Yudi Peffardini, Luiz Contri, Nathalia Bedor, Gabriel M., Mônica Marin de Souza e Diego de Lemos Brito da Silva.
+
+Que venham os próximos capítulos, com ainda mais evolução, impacto e conquistas! 🚀
+
+Quer fazer parte deste time incrível? Vem ser Frete.com! 
+Confira nossas vagas!
+
+Especialista em Data Science: https://lnkd.in/dgK2zfRS
+
+Cientista de Dados Senior: https://lnkd.in/dThSMk5U
+
+Saiba mais: https://lnkd.in/dPBhfjZV
+
+likecelebratelove
+132
+8 comentários
+Publicação
+Publicação
+Entre os dias 12 e 13 de setembro aconteceu a Hackathon IFCODE 2025, realizada pelo IFSul Campus Sapucaia do Sul. O tema foi “soluções para a terceira idade” e o nosso time CodeKillers desenvolveu o Zelo, uma plataforma que conecta familiares e idosos de forma simples e cuidadosa.
+
+De um lado, os responsáveis têm acesso a uma plataforma web para organizar consultas e medicamentos.
+Do outro, os idosos contam com um aplicativo intuitivo, que traz a agenda do dia, leitura por voz, check-in de bem-estar e um botão de emergência para situações críticas.
+
+Tudo isso foi construído em menos de 24 horas, com uma stack moderna e robusta: Java com Spring Boot no backend, Firebase Database para armazenamento, React no sistema web e React Native com Expo no aplicativo mobile.
+
+🚀 Nossa solução foi a vencedora da edição 2025!
+
+Quero agradecer imensamente a esse time de pessoas incríveis: Luiza Militão Pereira, Manuela Ferri dos Santos, Luísa Chagas Bassi e Vitor Poeta.
+
+Também agradeço a toda organização do IFCODE 2025, aos docentes e professores, em especial Rodrigo Remor Oliveira, Alex Mulattieri Suarez Orozco, Mauricio D., Lourenço Basso, voluntários, banca avaliadora e a todos que tornaram esse evento ser possível e tão especial! Agradeço também às empresas W3K Tecnologia e Clinia, que apoiaram e patrocinaram essa iniciativa fundamental para a formação e a cooperação acadêmica.
+Não foi fornecido texto alternativo para esta imagem
+likecelebratelove
+143
+18 comentários
+Publicação
+Publicação
+✨ Em julho desse ano tive a oportunidade de ministrar uma palestra sobre Anatomia dos LLMs | Como a Construção afeta a escolha em um TechTalk interno da Frete.com, no chapter AI 4 Development.
+
+E ontem tive a alegria de levar a mesma palestra para a semana acadêmica do IFSul Campus Sapucaia do Sul, instituição onde realizei minha formação em Técnico de Informática integrado ao ensino médio.
+
+De forma simples e acessível, exploramos o que são LLMs, como são treinados e como funcionam. A partir desse entendimento, fica claro por que alguns modelos são mais eficientes em determinadas situações — e o mais importante: como escolher o modelo mais adequado, inclusive ao usar ferramentas como o GitHub Copilot.
+
+🙌 Agradeço à Frete.com e em especial ao João Roberto da Paixão Borges, Aline Medeiros e Daniel Hein pelo incentivo e oportunidade. E também ao IFSul Campus Sapucaia do Sul, em especial Alex Mulattieri Suarez Orozco, Rodrigo Remor Oliveira e Mauricio D., por me receberem de volta na instituição que abriu tantas portas na minha formação — ensino público, gratuito e de qualidade.
+
+🚀 E pra quem quiser fazer parte desse time fera de tecnologia da Frete.com, estamos com vagas abertas!
+
+https://lnkd.in/dPBhfjZV
+Não foi fornecido texto alternativo para esta imagem
+likecelebratelove
+139
+20 comentários
+Publicação
+Publicação
+Gostaria de compartilhar meu novo artigo no medium da Fretebras por Frete.com, Feature Store (Parte 1): Acelerando o Desenvolvimento de Modelos de Machine Learning
+
+Nessa sequencia de artigos, vamos entender o conceito de Feature Store, o cenário onde se aplica e o uso na prática com o Feast, uma plataforma open-source de feature store projetada para gerenciar e armazenar as features, que utilizaremos no treinamento e inferência de um modelo de Machine Learning.
+
+Confira meu novo artigo no Medium!
+
+https://lnkd.in/dnP_bigu
+
+Feature Store (Parte 1): Acelerando o Desenvolvimento de Modelos de Machine Learning
+medium.com
+likecelebratelove
+48
+Publicação
+Publicação
+Gostaria de compartilhar meu novo artigo no Medium, LangChain: Construindo um ChatPDF com RAG (Retrieval-Augmented Generation), OpenAI e Streamlit
+
+Neste artigo, vamos explorar a criação de um ChatPDF utilizando LangChain com a técnica de RAG (Retrieval-Augmented Generation), OpenAI e Streamlit. O texto detalha os conceitos do LangChain e a técnica de RAG, aplicando-os de maneira prática.
+
+Confira meu novo artigo no Medium!
+
+https://lnkd.in/dHYmHsmj
+
+LangChain: Construindo um ChatPDF com RAG (Retrieval-Augmented Generation), OpenAI e Streamlit
+medium.com
+likecelebratelove
+57
+2 comentários
+
+AtividadesAtividades
+1.952 seguidores1.952 seguidores
+
+
+Seguir
+
+Publicações
+
+Comentários
+
+Imagens
+9 Publicações publicações carregadas
+Foto do perfil de Rhian
+Rhian Lopes da Costa compartilhou isso
+
+Ver link do gráfico de Charly Wargnier  
+Charly WargnierCharly Wargnier
+   • 2ºUsuário verificado • 2º
+Ex-Streamlit / Ex-Snowflake Maestro 🪄 • Sharing insights on AI agents, LLMs, Data Science • 156K followers on X → @DatachazEx-Streamlit / Ex-Snowflake Maestro 🪄 • Sharing insights on AI agents, LLMs, Data Science • 156K followers on X → @Datachaz
+6 d •  Há 6 dias • Visível a todos, dentro ou fora do LinkedIn
+YES! 
+
+This paper basically confirms what many of us already suspected:
+
+If you want better LLM results without paying for longer outputs or fine-tuning, there’s a concrete, low-effort tip:
+
+Duplicate your prompt!
+
+Researchers found that repeating the exact same input can dramatically improve performance (up to a 76% gain on specific tasks).
+
+LLMs process text left to right, each token can only look at the previous context, never ahead.
+
+So when you write a long prompt with context first and the question at the end, the model can rely on that context to answer, but the context was processed before the model even knew the question.
+
+This asymmetry is a basic structural property of how LLMs work.
+
+Repeating the prompt helps counter this limitation by giving the model a second pass over the full context.
+
+There are no new losses to compute and no fancy prompt engineering involved.
+
+It’s just a simple structural hack that works across almost every major model they tested.
+
+Here's the paper → https://lnkd.in/ekkEqq6r
+…mais
+Ative para ver a imagem maior.
+Não foi fornecido texto alternativo para esta imagem
+Ative para ver a imagem maior.
+likeinsightfulcelebrate
+1.512
+83 comentários
+169 compartilhamentos
+
+
+
+
+Foto do perfil de Rhian
+Rhian Lopes da Costa compartilhou isso
+
+Ver link do gráfico de Sayoan Oliveira  
+Sayoan OliveiraSayoan Oliveira
+   • 2ºUsuário verificado • 2º
+QA Staff/SDET - Ciência da ComputaçãoQA Staff/SDET - Ciência da Computação
+2 sem • Editado •  Há 2 semanas • Editado • Visível a todos, dentro ou fora do LinkedIn
+Estamos contratando QA Engineer Pleno (Remoto) na frete.com!
+
+Você vai atuar lado a lado com os times de Produto e Engenharia, contribuindo ativamente para a qualidade de software em todas as etapas do desenvolvimento, desde práticas de Shift Left Testing até estratégias de Shift Right Testing.
+
+👉 Caso tenha duvidas ou indicações só chamar inbox!
+Inscrições no link abaixo:
+https://lnkd.in/drfxX6de
+…mais
+
+frete
+frete.inhire.app
+likesupportlove
+170
+23 comentários
+16 compartilhamentos
+
+
+
+
+
+Exibir todas as publicações
+ExperiênciaExperiência
+Logo da empresa Frete.com
+frete.com
+frete.com
+Tempo integral · 3 a 2 mTempo integral · 3 a 2 m
+RemotaRemota
+ me ajudou a conseguir esse empregoO LinkedIn me ajudou a conseguir esse emprego
+Machine Learning Engineer Specialist l
+Machine Learning Engineer Specialist l
+set de 2024 - o momento · 1 ano 6 mesesDe set de 2024 até o momento · 1 ano 6 meses
+Oportunidade de migrar para a diretoria de dados, assumindo a liderança técnica de MLOps na área de Data Science. Experiência em organização e catalogação de repositórios, modelos e arquiteturas de modelos de produção.
+
+Criação, evolução e manutenção da trilha End to End MLOps em GitLab CI/CD, para deploy de Modelos Real-time, Serverless e Batch com SageMaker AWS. Bem como experiência no provisionamento de ferramentas de código aberto, como MLflow para rastreamento de modelos e outros serviços em Kubernetes com Helm.
+
+Definição e desenvolvimento de arquitecturas síncronas e assíncronas para modelos em tempo real com milhares de utilizadores simultâneos com Lambda, Kafka e API Gateway em AWS.
+
+Experiência na criação de ETLs em Python para processamento batch de modelos para relatórios e atualização de bases de dados. Além de ETLs para monitoramento e acompanhamento de métricas de modelos online.
+
+Implementação e manutenção do Feast Feature Store de código aberto, para fornecer recursos de geolocalização online e rastreamento de milissegundos para modelos de recomendação em tempo real, ingerindo dados do Kafka com Spark Streaming e fornecendo dados históricos para treinamento de modelos.Oportunidade de migrar para a diretoria de dados, assumindo a liderança técnica de MLOps na área de Data Science. Experiência em organização e catalogação de repositórios, modelos e arquiteturas de modelos de produção. Criação, evolução e manutenção da trilha End to End MLOps em GitLab CI/CD, para deploy de Modelos Real-time, Serverless e Batch com SageMaker AWS. Bem como experiência no provisionamento de ferramentas de código aberto, como MLflow para rastreamento de modelos e outros serviços em Kubernetes com Helm. Definição e desenvolvimento de arquitecturas síncronas e assíncronas para modelos em tempo real com milhares de utilizadores simultâneos com Lambda, Kafka e API Gateway em AWS. Experiência na criação de ETLs em Python para processamento batch de modelos para relatórios e atualização de bases de dados. Além de ETLs para monitoramento e acompanhamento de métricas de modelos online. Implementação e manutenção do Feast Feature Store de código aberto, para fornecer recursos de geolocalização online e rastreamento de milissegundos para modelos de recomendação em tempo real, ingerindo dados do Kafka com Spark Streaming e fornecendo dados históricos para treinamento de modelos.
+MLOps
+Senior Machine Learning Engineer
+Senior Machine Learning Engineer
+mar de 2024 - set de 2024 · 7 mesesDe mar de 2024 até set de 2024 · 7 meses
+MLOps
+Senior DevOps Engineer
+Senior DevOps Engineer
+jan de 2023 - mar de 2024 · 1 ano 3 mesesDe jan de 2023 até mar de 2024 · 1 ano 3 meses
+Oportunidade de atuar como DevOps na divisão de Crédito, Pagamentos, Cobrança e Pendência, colaborando com equipes multidisciplinares de desenvolvimento de software. Atuando em um parque de máquinas AWS EKS com Rancher, Nginx Ingress Controller e CloudFlare.
+
+Além disso, atuando evolução continua de fluxos de trabalhos, integrações e ferramentas nos times de DataScience e QA.
+
+Experiência em padronizar e otimizar o CI/CD GitLab self-hosted de maneira global em os projetos, abrangendo o ciclo completo de commitlint, build, testes unitários, testes automatizados, análise de segurança, análise de código e implantação baseada em helm com etapas manuais para rollout e rollback. Isso se aplica a projetos de back-end em Node JS e PHP Laravel, bem como a projetos de front-end e microfrontends em React JS.
+
+Integrações entre aplicações e recursos utilizando ferramentas de código aberto provisionadas via Helm, como Kong, MongoDB, KeyCloak e ferramentas da AWS, como SQS, SNS, SES, MKS Kafka, ElastiCache, RDS e muito mais.
+
+Além disso, experiência no monitoramento, rastreamento de logs e criação de painéis usando Datadog, ELK Stack e Grafana Stack e alertas para canais de comunicação interna.Oportunidade de atuar como DevOps na divisão de Crédito, Pagamentos, Cobrança e Pendência, colaborando com equipes multidisciplinares de desenvolvimento de software. Atuando em um parque de máquinas AWS EKS com Rancher, Nginx Ingress Controller e CloudFlare. Além disso, atuando evolução continua de fluxos de trabalhos, integrações e ferramentas nos times de DataScience e QA. Experiência em padronizar e otimizar o CI/CD GitLab self-hosted de maneira global em os projetos, abrangendo o ciclo completo de commitlint, build, testes unitários, testes automatizados, análise de segurança, análise de código e implantação baseada em helm com etapas manuais para rollout e rollback. Isso se aplica a projetos de back-end em Node JS e PHP Laravel, bem como a projetos de front-end e microfrontends em React JS. Integrações entre aplicações e recursos utilizando ferramentas de código aberto provisionadas via Helm, como Kong, MongoDB, KeyCloak e ferramentas da AWS, como SQS, SNS, SES, MKS Kafka, ElastiCache, RDS e muito mais. Além disso, experiência no monitoramento, rastreamento de logs e criação de painéis usando Datadog, ELK Stack e Grafana Stack e alertas para canais de comunicação interna.
+Comunicação empresarial, Amazon Web Services e mais 12 competências
+Logo da empresa CWI Software
+CWI Software
+CWI Software
+3 a 9 m3 a 9 m
+DevOps Engineer
+DevOps Engineer
+Tempo integralTempo integral
+jul de 2021 - dez de 2022 · 1 ano 6 mesesDe jul de 2021 até dez de 2022 · 1 ano 6 meses
+Oportunidade de fazer a transição para a área de DevOps dentro da organização do cliente e ter experiência em várias squads multidisciplinares. A infraestrutura do projeto está na nuvem da AWS, provisionada utilizando Terraform, onde gerenciamos nosso parque de máquinas com clusters Kubernetes EKS, redes, bancos de dados, buckets, eventos etc.
+
+Criação, otimização e manutenção do GitLab CI/CD auto-hospedado com etapas para construção, análise de código, testes automatizados, implantação em ambientes, etc. Isso se aplica a aplicações frontend e backend e bibliotecas internas.
+
+Automação de processos usando Ansible, JavaScript, Shell, etc., em diferentes ferramentas presentes no projeto. Criação de documentação para compartilhar conhecimento e definir padrões de integração e acesso a ferramentas.
+
+Provisionamento de ferramentas de código aberto via Helm, como RabbitMQ, MongoDB, Redis, Kong, KeyCloak, etc. Configuração de painéis, análise de logs e rastreamento com Loki, Grafana e Prometheus para aplicações, serviços utilitários, gateways e muito mais.Oportunidade de fazer a transição para a área de DevOps dentro da organização do cliente e ter experiência em várias squads multidisciplinares. A infraestrutura do projeto está na nuvem da AWS, provisionada utilizando Terraform, onde gerenciamos nosso parque de máquinas com clusters Kubernetes EKS, redes, bancos de dados, buckets, eventos etc. Criação, otimização e manutenção do GitLab CI/CD auto-hospedado com etapas para construção, análise de código, testes automatizados, implantação em ambientes, etc. Isso se aplica a aplicações frontend e backend e bibliotecas internas. Automação de processos usando Ansible, JavaScript, Shell, etc., em diferentes ferramentas presentes no projeto. Criação de documentação para compartilhar conhecimento e definir padrões de integração e acesso a ferramentas. Provisionamento de ferramentas de código aberto via Helm, como RabbitMQ, MongoDB, Redis, Kong, KeyCloak, etc. Configuração de painéis, análise de logs e rastreamento com Loki, Grafana e Prometheus para aplicações, serviços utilitários, gateways e muito mais.
+Comunicação empresarial, Amazon Web Services e mais 13 competências
+Software Developer
+Software Developer
+nov de 2019 - jul de 2021 · 1 ano 9 mesesDe nov de 2019 até jul de 2021 · 1 ano 9 meses
+Oportunidade de começar em um novo cliente, onde construímos uma série de aplicações, tanto públicas quanto privadas, incluindo painéis administrativos internos, com uma série de integrações entre fornecedores e sistemas internos pré-existentes.
+
+Com relação a processos ágeis, utilizávamos Kanban, seguida de uma migração para o Scrum. Participei ativamente das reuniões internas de padrões de código do projeto e contribuí com a documentação.
+
+Tive a oportunidade de trabalhar tanto em aplicações backend com Java, Spring Boot e MySQL quanto em aplicações frontend com JavaScript e ReactJS, na criação de novas features, refatorações e correções de bugs. Além do desenvolvimento de aplicações, trabalhamos na criação de bibliotecas internas de backend e frontend para reutilização e padronização entre projetos.
+
+Além disso, participei da integração com fornecedores e ferramentas como o Google ReCaptcha, sistemas antifraude, verificações de pontuação, gerenciamento de inventário físico etc. Também tive a oportunidade de me integrar a ferramentas de código aberto, como RabbitMQ, MongoDB, Redis, KeyCloak, entre outras.Oportunidade de começar em um novo cliente, onde construímos uma série de aplicações, tanto públicas quanto privadas, incluindo painéis administrativos internos, com uma série de integrações entre fornecedores e sistemas internos pré-existentes. Com relação a processos ágeis, utilizávamos Kanban, seguida de uma migração para o Scrum. Participei ativamente das reuniões internas de padrões de código do projeto e contribuí com a documentação. Tive a oportunidade de trabalhar tanto em aplicações backend com Java, Spring Boot e MySQL quanto em aplicações frontend com JavaScript e ReactJS, na criação de novas features, refatorações e correções de bugs. Além do desenvolvimento de aplicações, trabalhamos na criação de bibliotecas internas de backend e frontend para reutilização e padronização entre projetos. Além disso, participei da integração com fornecedores e ferramentas como o Google ReCaptcha, sistemas antifraude, verificações de pontuação, gerenciamento de inventário físico etc. Também tive a oportunidade de me integrar a ferramentas de código aberto, como RabbitMQ, MongoDB, Redis, KeyCloak, entre outras.
+Comunicação empresarial, Spring Boot e mais 7 competências
+Software Developer Internship
+Software Developer Internship
+EstágioEstágio
+jul de 2019 - out de 2019 · 4 mesesDe jul de 2019 até out de 2019 · 4 meses
+Período de estágio onde tive a oportunidade de vivenciar o dia a dia do processo de desenvolvimento de software em um cliente, fazendo meu primeiro contato com novas tecnologias dentro do projeto, como C# .Net, AngularJS e SQL Server.Período de estágio onde tive a oportunidade de vivenciar o dia a dia do processo de desenvolvimento de software em um cliente, fazendo meu primeiro contato com novas tecnologias dentro do projeto, como C# .Net, AngularJS e SQL Server.
+Comunicação empresarial, C# e mais 7 competências
+Exibir todas as 4 experiências
+Logo da empresa CNPq - Conselho Nacional de Desenvolvimento Científico e Tecnológico
+Scientific Initiation Scholarship
+Scientific Initiation Scholarship
+CNPq - Conselho Nacional de Desenvolvimento Científico e TecnológicoCNPq - Conselho Nacional de Desenvolvimento Científico e Tecnológico
+abr de 2018 - mar de 2019 · 1 anoDe abr de 2018 até mar de 2019 · 1 ano
+Bolsa de estudo do CNPq para estudos e cursos em virtude da medalha de bronze na OBMEP 2017Bolsa de estudo do CNPq para estudos e cursos em virtude da medalha de bronze na OBMEP 2017
+Formação acadêmicaFormação acadêmica
+Logo da empresa Universidade La Salle
+Universidade La Salle
+Universidade La Salle
+Bacharelado, Engenharia de SoftwareBacharelado, Engenharia de Software
+mar de 2024 - dez de 2027mar de 2024 - dez de 2027
+Logo da empresa IFSUL - Instituto Federal Sul-rio-grandense
+IFSUL - Instituto Federal Sul-rio-grandense
+IFSUL - Instituto Federal Sul-rio-grandense
+Curso Técnico Integrado, Programação de Computadores - Aplicativos EspecíficosCurso Técnico Integrado, Programação de Computadores - Aplicativos Específicos
+2018 - mai de 20222018 - mai de 2022
+Licenças e certificadosLicenças e certificados
+Logo da empresa Databricks
+Academy Accreditation - Databricks Fundamentals
+Academy Accreditation - Databricks Fundamentals
+DatabricksDatabricks
+Emitido em ago de 2025 · Expira em ago de 2026Emitido em ago de 2025 · Expira em ago de 2026
+Código da credencial 159728207Código da credencial 159728207
+Exibir credencial
+
+CertificadoCertificado
+Logo da empresa Databricks
+Academy Accreditation - AWS Databricks Platform Architect
+Academy Accreditation - AWS Databricks Platform Architect
+DatabricksDatabricks
+Emitido em ago de 2025 · Expira em ago de 2027Emitido em ago de 2025 · Expira em ago de 2027
+Código da credencial 157682668Código da credencial 157682668
+Exibir credencial
+
+CertificadoCertificado
+Exibir todas as 19 licenças e certificados
+CompetênciasCompetências
+Amazon Web Services
+Amazon Web Services
+Logo da empresa
+2 experiências na frete.com e em mais 1 empresa2 experiências na frete.com e em mais 1 empresa
+Foto do perfil de Aline Medeiros
+Competência recomendada por 1 pessoa nos últimos 6 mesesCompetência recomendada por 1 pessoa nos últimos 6 meses
+2 recomendações de competências
+2 recomendações de competências
+Kubernetes
+Kubernetes
+Logo da empresa
+2 experiências na frete.com e em mais 1 empresa2 experiências na frete.com e em mais 1 empresa
+Logo da empresa CWI Software
+Recomendada por 4 colegas na CWI SoftwareRecomendada por 4 colegas na CWI Software
+4 recomendações de competências
